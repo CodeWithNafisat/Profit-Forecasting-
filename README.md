@@ -1,122 +1,130 @@
-# Profit Forecasting System
+# Retail Sales Forecasting System
 
-## About This Project
+## Overview
 
-This is a retail and food service sales forecasting system that uses machine learning to predict future sales trends. It's built to help businesses and policymakers make data-driven decisions by providing automated, accurate sales forecasts with interactive visualizations.
+Making informed business decisions requires more than understanding past sales. Businesses also need to anticipate what lies ahead.
 
-The project demonstrates a complete time-series forecasting workflow, from data preprocessing to model training and deployment, implemented in both a Jupyter notebook for exploration and a Streamlit application for practical use.
+This project provides a data-driven forecasting solution that transforms historical retail and food services sales data into future sales projections. Built with Python, Facebook Prophet, and Streamlit, the system helps users explore sales trends, understand seasonal patterns, and generate forecasts through an interactive dashboard.
 
-## What It Does
+By making time-series forecasting more accessible, the solution supports forward-looking decisions around budgeting, inventory planning, resource allocation, and business performance monitoring.
 
-* **Automated Forecasting:** Generates monthly sales predictions for the next 1-36 months using machine learning
-* **Trend Analysis:** Visualizes long-term sales trends, seasonal patterns, and holiday effects
-* **Interactive Dashboard:** Provides an intuitive web interface for exploring forecasts and adjusting parameters
-* **Data Export:** Allows users to download forecast results in CSV format for further analysis
+## The Problem
 
-## The Problem I'm Solving
+Retail sales are rarely constant. Changes in consumer demand, seasonal patterns, and broader economic conditions can make future sales difficult to anticipate.
 
-### The Challenge
+Without reliable forecasts, businesses may struggle with:
+- **Inventory Planning:** Overstocking or running out of products due to inaccurate demand expectations.
+- **Budgeting:** Making financial plans without a clear picture of expected sales.
+- **Resource Allocation:** Difficulty aligning staffing and operational resources with anticipated demand.
+- **Business Planning:** Relying heavily on historical performance without accounting for projected trends.
 
-Businesses and policymakers face significant challenges in predicting retail and food service sales due to fluctuating demand, seasonal patterns (particularly around holidays), and long-term economic trends. Traditional spreadsheet-based forecasting is manual, error-prone, difficult to visualize, and cannot easily handle complex time-series patterns.
+Traditional manual forecasting can also be time-consuming and difficult to maintain.
 
-### My Solution
+## The Solution
 
-I built this project to:
+The Retail Sales Forecasting System provides an automated approach to analysing historical sales patterns and generating future projections.
 
-* Automate monthly sales forecasting for strategic planning periods (1-36 months)
-* Transform complex time-series data into actionable insights through interactive visualizations
-* Replace error-prone manual processes with consistent, reproducible machine learning predictions
-* Provide decision-makers with an intuitive tool that requires no technical expertise to use
-* Enable businesses to anticipate market changes and optimize inventory, staffing, and budgeting
+Using Facebook Prophet, the system models historical trends and yearly seasonality to estimate future sales. A Streamlit dashboard makes these predictions accessible through an interactive interface, allowing users to explore forecasts without needing to write or execute Python code.
 
-## How to Get Started
+The solution bridges the gap between historical sales analysis and forward-looking business planning.
 
-1. **Get the Code**
+## What the System Offers
 
-   ```bash
-   git clone https://github.com/CodeWithNafisat/Profit-Forecasting-.git
-   cd Profit-Forecasting-/RetailAndSales
-   ```
+- **Sales Forecasting:** Generate future retail and food services sales projections for configurable periods of 1–36 months through the application.
+- **Trend Analysis:** Examine long-term sales movements and identify underlying growth or decline patterns.
+- **Seasonality Insights:** Explore recurring yearly patterns that influence sales performance.
+- **Forecast Uncertainty:** View upper and lower prediction intervals to understand the uncertainty surrounding projected values.
+- **Interactive Dashboard:** Explore historical sales and future projections through visualisations.
+- **Data Export:** Download forecast results in CSV format for further analysis and reporting.
 
-2. **Install Required Packages**
+## Forecasting Performance
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+The forecasting engine uses Facebook Prophet and was evaluated against a held-out test dataset using an 80:20 chronological split.
 
-3. **Run the Application**
+| Evaluation Metric | Result |
+|---|---:|
+| Mean Absolute Error | 76,741.46 |
+| Mean Absolute Percentage Error | 11.70% |
 
-   ```bash
-   streamlit run app.py
-   ```
+These metrics provide an indication of the model's forecasting error on historical observations excluded from training.
 
-4. **Access the Dashboard**
-   Open your browser and navigate to `http://localhost:8501` to use the forecasting system.
+## How It Works
 
----
+The system consists of three main components:
 
-## How to Use It
+**1. Historical Sales Data**
 
-* Use the sidebar slider to select your forecast horizon (1-36 months)
-* Click "Run Forecast" to generate predictions based on historical data
-* Explore the interactive plots showing historical trends and future predictions
-* Analyze seasonality and trend components to understand underlying patterns
-* Download forecast results as CSV for integration with other business systems
+Monthly U.S. retail and food services sales data provides the historical foundation for identifying trends and seasonal patterns.
 
-## Technical Architecture
+**2. Forecasting Engine**
 
-**Tools & Technologies:**  
-- **Framework:** Streamlit for interactive dashboard  
-- **Forecasting Engine:** Facebook Prophet for time-series modeling  
-- **Data Processing:** Pandas, NumPy  
-- **Visualization:** Plotly for interactive charts  
-- **Model Persistence:** Joblib for saving trained models  
-- **Development Environment:** Jupyter Notebook for exploratory analysis  
+Facebook Prophet processes historical observations, models underlying trends and yearly seasonality, and generates future sales estimates with uncertainty intervals.
 
-**Key Features:**
-- Automated monthly forecasting with confidence intervals
-- Interactive visualization of trends and seasonality
-- Export functionality for business intelligence integration
-- Pre-trained model for immediate use
-- Customizable forecast horizons for different planning needs
+**3. Interactive Application**
 
----
+Streamlit provides the interface through which users can select forecasting periods, explore predictions, visualise trends, and export results.
 
-## Project Layout
+## Technology Stack
 
+- Python
+- Facebook Prophet
+- Streamlit
+- Pandas and NumPy
+- Matplotlib and Seaborn
+- Plotly
+- Scikit-learn
+- Joblib
+
+## Dataset
+
+The system uses the U.S. Census Bureau's Monthly Retail Trade and Food Services Sales dataset, accessed through Federal Reserve Economic Data (FRED).
+
+- **Series ID:** RSAFS
+- **Frequency:** Monthly
+- **Observations:** 403
+- **Coverage:** January 1992 – July 2025
+
+Sources:
+- [FRED Dataset](https://fred.stlouisfed.org/series/RSAFS)
+- [Download Dataset](https://fred.stlouisfed.org/graph/fredgraph.csv?id=RSAFS)
+
+## Getting Started
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/CodeWithNafisat/Profit-Forecasting-.git
+cd Profit-Forecasting-/RetailAndSales
 ```
+
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Launch the Application
+
+```bash
+streamlit run app.py
+```
+
+Open `http://localhost:8501` in your browser to access the forecasting dashboard.
+
+To explore the underlying forecasting implementation, open `Sales.ipynb` using Jupyter Notebook.
+
+## Project Structure
+
+```text
+RetailAndSales/
+    ├── app.py
+    ├── Sales.ipynb
+    └── Us_Retail_Sales.pkl
 Profit-Forecasting/
-│
-├── requirements.txt            # Root Python dependencies
-├── README.md                   # Main project documentation
-├── LICENSE                     # MIT License
-│
-└── RetailAndSales/
-    ├── app.py                  # Main Streamlit application
-    ├── Sales.ipynb             # Jupyter notebook for data exploration and model training
-    ├── Us_Retail_Sales.pkl     # Pre-trained forecasting model
-    
+   ├── requirements.txt
+   ├── README.md
+   └── LICENSE
 ```
-
-## Data Source
-
-* **Primary Dataset:** U.S. Census Bureau Monthly Retail Trade and Food Services (RSAFS) 
-* **Direct Access:** [FRED Economic Data - RSAFS](https://fred.stlouisfed.org/series/RSAFS)
-* **CSV Download:** [RSAFS.csv](https://fred.stlouisfed.org/graph/fredgraph.csv?id=RSAFS)
-* **Frequency:** Monthly data suitable for seasonal trend analysis
-
-## Output & Results
-
-**Forecast Components:**
-* **Prediction Table:** Monthly sales forecasts with upper/lower confidence bounds
-* **Main Forecast Plot:** Interactive visualization of historical data and future predictions
-* **Trend Analysis:** Decomposition of long-term growth/decline patterns
-* **Seasonality Plots:** Weekly and yearly cyclical patterns in sales data
-
-**Performance:** The model captures both trend and seasonal components, providing reliable forecasts for business planning with quantified uncertainty intervals.
-
----
-
 ## License
 
-This project is licensed under the MIT License. See the LICENSE file for complete details.
+MIT License. See the `LICENSE` file for details.
